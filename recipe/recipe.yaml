@@ -1,0 +1,55 @@
+schema_version: 1
+
+context:
+  name: rb-fsevent
+  version: "0.11.2"
+  ruby_min: "3.3"
+
+package:
+  name: rb-rb-fsevent
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 43900b972e7301d6570f64b850a5aa67833ee7d87b458ee92805d56b7318aefe
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/rb-fsevent.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r rb-fsevent -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r rb-fsevent -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/rb-fsevent
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/LICENSE.txt
+  summary: FSEvents API with Signals catching (without RubyCocoa)
+  repository: https://github.com/thibaudgg/rb-fsevent
+
+extra:
+  recipe-maintainers:
+    - sodre
+    - conda-forge/ruby
